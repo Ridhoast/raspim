@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Berhasil Dikirim - Laporan Anonim OSIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Rujukan Aspirasi Anonim</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./form.html" class="nav-link">Buat Laporan</a>
+                <a href="./faq.html" class="nav-link">FAQ</a>
+                <a href="./aspirations.html" class="nav-link">Aspirasi Publik</a>
+                <a href="./dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Success Section -->
+    <section class="success-section">
+        <div class="container">
+            <div class="success-container">
+                <div class="success-card">
+                    <div class="success-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22,4 12,14.01 9,11.01" />
+                        </svg>
+                    </div>
+
+                    <h1 class="success-title">Laporan Berhasil Dikirim!</h1>
+                    <p class="success-message">
+                        Terima kasih sudah berani bersuara. Laporan kamu telah diterima dan akan diproses oleh tim OSIS.
+                    </p>
+
+                    <div class="tracking-info">
+                        <div class="tracking-label">ID Laporan untuk tracking:</div>
+                        <div class="tracking-id" id="tracking-id"></div>
+                        <button class="copy-btn" onclick="copyTrackingId()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                            Salin ID
+                        </button>
+                    </div>
+
+                    <div class="success-info">
+                        <div class="info-item">
+                            <div class="info-icon">⏱️</div>
+                            <div class="info-text">
+                                <strong>Waktu Respon</strong><br>
+                                1-3 hari kerja
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🔒</div>
+                            <div class="info-text">
+                                <strong>Privasi Terjamin</strong><br>
+                                100% anonim dan aman
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📋</div>
+                            <div class="info-text">
+                                <strong>Status Laporan</strong><br>
+                                Dapat dicek di dashboard
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-actions">
+                        <a href="./index.html" class="btn btn-primary">Kembali ke Home</a>
+                        <a href="./form.html" class="btn btn-secondary">Buat Laporan Lagi</a>
+                    </div>
+                </div>
+
+                <div class="next-steps">
+                    <h3>Apa yang terjadi selanjutnya?</h3>
+                    <div class="steps-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-number">1</div>
+                            <div class="timeline-content">
+                                <h4>Laporan Diterima</h4>
+                                <p>Tim OSIS menerima dan mencatat laporan kamu</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">2</div>
+                            <div class="timeline-content">
+                                <h4>Review & Analisis</h4>
+                                <p>Laporan akan direview dan dianalisis untuk tindak lanjut</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">3</div>
+                            <div class="timeline-content">
+                                <h4>Tindak Lanjut</h4>
+                                <p>Tim OSIS akan mengambil tindakan yang diperlukan</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">4</div>
+                            <div class="timeline-content">
+                                <h4>Update Status</h4>
+                                <p>Status laporan akan diupdate di dashboard</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="./js/script.js"></script>
+</body>
+
+</html>

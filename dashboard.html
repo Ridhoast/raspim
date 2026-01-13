@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard OSIS - Laporan Anonim OSIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Laporan Anonim OSIS</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./form.html" class="nav-link">Buat Laporan</a>
+                <a href="./faq.html" class="nav-link">FAQ</a>
+                <a href="./aspirations.html" class="nav-link">Aspirasi Publik</a>
+                <a href="./dashboard.html" class="nav-link active">Dashboard</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Dashboard OSIS</h1>
+                <p>Kelola dan pantau semua laporan yang masuk</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"
+                        style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #3B82F6;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="stroke: white;"
+                            stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="total-reports">24</div>
+                        <div class="stat-label">Total Laporan</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="pending-reports">8</div>
+                        <div class="stat-label">Belum Dibaca</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="processing-reports">12</div>
+                        <div class="stat-label">Sedang Diproses</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="completed-reports">4</div>
+                        <div class="stat-label">Selesai</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="dashboard-filters">
+                <div class="filter-group">
+                    <label for="category-filter">Filter Kategori:</label>
+                    <select id="category-filter" onchange="filterReports()">
+                        <option value="">Semua Kategori</option>
+                        <option value="fasilitas">Fasilitas Sekolah</option>
+                        <option value="akademik">Akademik</option>
+                        <option value="bullying">Bullying/Kekerasan</option>
+                        <option value="ekstrakurikuler">Ekstrakurikuler</option>
+                        <option value="saran">Saran/Ide</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="status-filter">Filter Status:</label>
+                    <select id="status-filter" onchange="filterReports()">
+                        <option value="">Semua Status</option>
+                        <option value="belum-dibaca">Belum Dibaca</option>
+                        <option value="diproses">Sedang Diproses</option>
+                        <option value="selesai">Selesai</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="search-input">Cari Laporan:</label>
+                    <input type="text" id="search-input" placeholder="Cari berdasarkan ID atau ringkasan..."
+                        onkeyup="searchReports()">
+                </div>
+            </div>
+
+            <!-- Reports Table -->
+            <div class="dashboard-table">
+                <div class="table-container">
+                    <table id="reports-table">
+                        <thead>
+                            <tr>
+                                <th>ID Laporan</th>
+                                <th>Kategori</th>
+                                <th>Ringkasan</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-tbody">
+                            <!-- Reports will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn" id="prev-btn" onclick="changePage(-1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6" />
+                    </svg>
+                    Sebelumnya
+                </button>
+                <div class="pagination-info">
+                    <span id="page-info">Halaman 1 dari 3</span>
+                </div>
+                <button class="pagination-btn" id="next-btn" onclick="changePage(1)">
+                    Selanjutnya
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9,18 15,12 9,6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Detail Modal -->
+    <div class="modal" id="report-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detail Laporan</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="report-detail">
+                    <div class="detail-item">
+                        <strong>ID Laporan:</strong>
+                        <span id="modal-id"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Kategori:</strong>
+                        <span id="modal-category"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Judul:</strong>
+                        <span id="modal-title"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Isi Laporan:</strong>
+                        <div id="modal-content"></div>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Status:</strong>
+                        <select id="modal-status" onchange="updateStatus()">
+                            <option value="belum-dibaca">Belum Dibaca</option>
+                            <option value="diproses">Sedang Diproses</option>
+                            <option value="selesai">Selesai</option>
+                        </select>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Tanggal:</strong>
+                        <span id="modal-date"></span>
+                    </div>
+                    <div class="detail-item" id="modal-image-container" style="display: none;">
+                        <strong>Gambar:</strong>
+                        <img id="modal-image" src="" alt="Gambar laporan" style="max-width: 100%; margin-top: 10px;">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
+                <button class="btn btn-primary" onclick="saveReport()">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+
+</html>

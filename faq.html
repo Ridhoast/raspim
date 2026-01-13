@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Laporan Anonim OSIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Rujukan Aspirasi Anonim</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./form.html" class="nav-link">Buat Laporan</a>
+                <a href="./faq.html" class="nav-link active">FAQ</a>
+                <a href="./aspirations.html" class="nav-link">Aspirasi Publik</a>
+                <a href="./dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-header">
+                <h1>Frequently Asked Questions</h1>
+                <p>Temukan jawaban untuk pertanyaan yang sering ditanyakan tentang sistem laporan anonim OSIS</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Apa itu laporan anonim?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Laporan anonim adalah sistem pelaporan yang memungkinkan siswa menyampaikan aspirasi,
+                            keluhan, atau saran kepada OSIS tanpa harus mengungkapkan identitas mereka. Sistem ini
+                            dirancang untuk memberikan rasa aman bagi siswa yang ingin bersuara tanpa takut akan
+                            konsekuensi negatif.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Apakah laporan saya benar-benar anonim dan aman?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, 100% anonim dan aman. Kami tidak menyimpan data pribadi apapun seperti nama, kelas, atau
+                            informasi yang dapat mengidentifikasi pelapor. Sistem kami dirancang khusus untuk menjaga
+                            privasi dan keamanan setiap laporan yang masuk.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Bagaimana cara kerja sistem ini?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sistem bekerja dalam 3 langkah sederhana:</p>
+                        <ol>
+                            <li><strong>Pilih Kategori:</strong> Tentukan jenis laporan (fasilitas, akademik, bullying,
+                                dll.)</li>
+                            <li><strong>Tulis Laporan:</strong> Ceritakan masalah atau saran dengan detail</li>
+                            <li><strong>Kirim:</strong> Laporan akan diterima tim OSIS dengan ID tracking unik</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Berapa lama waktu respon dari OSIS?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tim OSIS berkomitmen untuk merespon setiap laporan dalam waktu 1-3 hari kerja. Untuk kasus
+                            yang memerlukan investigasi lebih lanjut, proses mungkin memakan waktu lebih lama, namun
+                            status akan selalu diupdate di dashboard.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Bagaimana cara melacak status laporan saya?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Setelah mengirim laporan, kamu akan mendapat ID tracking unik. Gunakan ID ini untuk melihat
+                            status laporan di halaman Dashboard. Status yang tersedia meliputi: Belum Dibaca, Sedang
+                            Diproses, dan Selesai.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Jenis laporan apa saja yang bisa dikirim?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Kamu bisa melaporkan berbagai hal, antara lain:</p>
+                        <ul>
+                            <li><strong>Fasilitas Sekolah:</strong> Kerusakan, kebersihan, atau masalah infrastruktur
+                            </li>
+                            <li><strong>Akademik:</strong> Masalah pembelajaran, ujian, atau kegiatan akademik</li>
+                            <li><strong>Bullying/Kekerasan:</strong> Tindakan bullying, kekerasan, atau diskriminasi
+                            </li>
+                            <li><strong>Ekstrakurikuler:</strong> Masalah dalam kegiatan ekstrakurikuler</li>
+                            <li><strong>Saran/Ide:</strong> Usulan perbaikan atau ide kreatif untuk sekolah</li>
+                            <li><strong>Lainnya:</strong> Masalah lain yang tidak termasuk kategori di atas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Apakah saya bisa mengirim gambar sebagai bukti?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, kamu bisa mengunggah gambar sebagai bukti pendukung laporan. Format yang didukung adalah
+                            PNG, JPG, dan JPEG dengan ukuran maksimal 5MB. Pastikan gambar tidak mengandung informasi
+                            yang dapat mengidentifikasi diri kamu.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Bagaimana jika laporan saya tidak ditanggapi?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Jika laporan tidak mendapat respon dalam 5 hari kerja, kamu bisa mengirim laporan baru dengan
+                            menyebutkan ID laporan sebelumnya. Tim OSIS berkomitmen untuk merespon setiap laporan yang
+                            masuk, namun beberapa kasus mungkin memerlukan waktu investigasi lebih lama.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Apakah ada batasan jumlah laporan yang bisa dikirim?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tidak ada batasan jumlah laporan yang bisa dikirim. Namun, kami mengharapkan setiap laporan
+                            dibuat dengan itikad baik dan berisi informasi yang akurat. Laporan yang bersifat spam atau
+                            tidak konstruktif akan diabaikan.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Siapa yang bisa mengakses laporan saya?</h3>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="6,9 12,15 18,9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Hanya tim OSIS dan Developer yang memiliki akses ke dashboard untuk membaca dan memproses
+                            laporan. Akses
+                            ini dibatasi dan dimonitor untuk memastikan kerahasiaan setiap laporan tetap terjaga.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-cta">
+                <h3>Masih ada pertanyaan?</h3>
+                <p>Jika pertanyaan kamu belum terjawab, jangan ragu untuk membuat laporan atau menghubungi OSIS secara
+                    langsung.</p>
+                <a href="./form.html" class="btn btn-primary">Buat Laporan</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="./js/script.js"></script>
+</body>
+
+</html>

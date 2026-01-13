@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aspirasi Publik - Laporan Anonim OSIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <h2>Rujukan Aspirasi Anonim</h2>
+      </div>
+      <div class="nav-menu" id="nav-menu">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./form.html" class="nav-link">Buat Laporan</a>
+        <a href="./faq.html" class="nav-link">FAQ</a>
+        <a href="./aspirations.html" class="nav-link active">Aspirasi Publik</a>
+        <a href="./dashboard.html" class="nav-link">Dashboard</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Aspirations Section -->
+  <section class="aspirations-section">
+    <div class="container">
+      <div class="aspirations-header">
+        <h1>Aspirasi Publik</h1>
+        <p>Lihat semua aspirasi yang telah disetujui dan dipublikasikan oleh tim OSIS</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="aspirations-filters">
+        <div class="filter-group">
+          <label for="category-filter">Filter Kategori:</label>
+          <select id="category-filter" onchange="filterAspirations()">
+            <option value="">Semua Kategori</option>
+            <option value="fasilitas">Fasilitas Sekolah</option>
+            <option value="akademik">Akademik</option>
+            <option value="bullying">Bullying/Kekerasan</option>
+            <option value="ekstrakurikuler">Ekstrakurikuler</option>
+            <option value="saran">Saran/Ide</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="search-input">Cari Aspirasi:</label>
+          <input type="text" id="search-input" placeholder="Cari berdasarkan ID atau ringkasan..."
+            onkeyup="searchAspirations()">
+        </div>
+      </div>
+
+      <!-- Aspirations Grid -->
+      <div class="aspirations-grid" id="aspirations-grid">
+        <!-- Aspirations will be populated by JavaScript -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="pagination-btn" id="prev-btn" onclick="changePage(-1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6" />
+          </svg>
+          Sebelumnya
+        </button>
+        <div class="pagination-info">
+          <span id="page-info">Halaman 1 dari 1</span>
+        </div>
+        <button class="pagination-btn" id="next-btn" onclick="changePage(1)">
+          Selanjutnya
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9,18 15,12 9,6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aspirations Detail Modal -->
+  <div class="modal" id="report-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Detail Aspirasi</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="aspiration-detail">
+          <div class="detail-item">
+            <strong>ID Aspirasi:</strong>
+            <span id="modal-id"></span>
+          </div>
+          <div class="detail-item">
+            <strong>Kategori:</strong>
+            <span id="modal-category"></span>
+          </div>
+          <div class="detail-item">
+            <strong>Judul:</strong>
+            <span id="modal-title"></span>
+          </div>
+          <div class="detail-item">
+            <strong>Isi Aspirasi:</strong>
+            <div id="modal-content"></div>
+          </div>
+          <div class="detail-item">
+            <strong>Tanggal:</strong>
+            <span id="modal-date"></span>
+          </div>
+          <div class="detail-item" id="modal-image-container" style="display: none;">
+            <strong>Gambar:</strong>
+            <img id="modal-image" src="" alt="Gambar aspirasi" style="max-width: 100%; margin-top: 10px;">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/script.js"></script>
+</body>
+
+</html>
